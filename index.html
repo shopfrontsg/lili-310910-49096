@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="lili - Your friendly neighbourhood shop in Singapore. Visit us at 333 #01-06 Singapore 310910.">
+<meta property="og:title" content="lili">
+<meta property="og:description" content="Your friendly neighbourhood shop in Singapore. Visit us at 333 #01-06 Singapore 310910.">
+<title>lili</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #1a9e8f;
+    --primary-dark: #137a6e;
+    --primary-light: #e8f7f5;
+    --accent: #f4a435;
+    --dark: #222222;
+    --mid: #555555;
+    --light: #f9f9f9;
+    --white: #ffffff;
+    --card-shadow: 0 4px 20px rgba(0,0,0,0.09);
+    --radius: 14px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    color: var(--dark);
+    background: var(--white);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'Lora', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: 0.5px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--primary); }
+  @media(max-width: 600px) {
+    .nav-links { display: none; }
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a9e8f 0%, #0d7a6d 60%, #0a5c52 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -60px;
+    width: 260px; height: 260px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 24px;
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 16px;
+    line-height: 1.15;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  .hero p {
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    color: rgba(255,255,255,0.88);
+    max-width: 480px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+  }
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 16px 34px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,211,102,0.5); }
+  .btn-wa-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--primary);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 2px solid var(--primary);
+    transition: all 0.2s;
+  }
+  .btn-wa-outline:hover { background: var(--primary); color: #fff; }
+  .hero-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* SECTIONS */
+  section { padding: 72px 24px; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+  .divider {
+    width: 52px; height: 4px;
+    background: var(--accent);
+    border-radius: 4px;
+    margin-bottom: 32px;
+  }
+
+  /* ABOUT */
+  .about-section { background: var(--light); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media(max-width:680px){ .about-grid { grid-template-columns: 1fr; } }
+  .about-text p {
+    color: var(--mid);
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .about-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .about-card-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.95rem;
+    color: var(--mid);
+    font-weight: 500;
+  }
+  .about-card-item i {
+    color: var(--primary);
+    font-size: 1.1rem;
+    width: 22px;
+    text-align: center;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--card-shadow);
+    border-top: 4px solid var(--primary);
+    transition: transform 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--primary-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    font-size: 1.3rem;
+    color: var(--primary);
+  }
+  .service-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .service-price {
+    font-size: 0.95rem;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* HOURS */
+  .hours-section { background: var(--light); }
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+  .hours-table tr {
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.15s;
+  }
+  .hours-table tr:last-child { border-bottom: none; }
+  .hours-table tr:hover { background: var(--primary-light); }
+  .hours-table td {
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+  .hours-table .day-col {
+    font-weight: 600;
+    color: var(--dark);
+    width: 45%;
+  }
+  .hours-table .time-col {
+    color: var(--mid);
+    text-align: right;
+  }
+  .closed-badge {
+    display: inline-block;
+    background: #fde8e8;
+    color: #c0392b;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+    float: right;
+  }
+  .open-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: #25D366;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+
+  /* LOCATION */
+  .map-container {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    margin-top: 28px;
+    height: 320px;
+  }
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  .address-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .address-card i {
+    color: var(--primary);
+    font-size: 1.4rem;
+    margin-top: 2px;
+  }
+  .address-card .addr-text strong {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    color: var(--dark);
+  }
+  .address-card .addr-text span {
+    color: var(--mid);
+    font-size: 0.95rem;
+  }
+
+  /* CONTACT */
+  .contact-section { background: var(--light); }
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+  }
+  .contact-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+  }
+  .contact-card i {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .contact-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--dark);
+  }
+  .contact-card p, .contact-card a {
+    font-size: 0.95rem;
+    color: var(--mid);
+    text-decoration: none;
+  }
+  .contact-card a:hover { color: var(--primary); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 36px 24px;
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+  footer strong {
+    color: var(--accent);
+  }
+  footer .footer-brand {
+    font-family: 'Lora', serif;
+    color: #fff;
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">lili</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-badge">Welcome to lili</span>
+  <h1>lili</h1>
+  <p>Your friendly neighbourhood shop right here in Singapore — where quality meets convenience, every single day.</p>
+  <a href="#contact" class="btn-wa">
+    <i class="fa-brands fa-whatsapp"></i> Get in Touch
+  </a>
+  <div class="hero-scroll">
+    <i class="fa-solid fa-chevron-down"></i>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <span class="section-label">Our Story</span>
+    <h2 class="section-title">A Little Shop with a Big Heart</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>At lili, we believe great things come in small packages. Nestled in the heart of the neighbourhood, we are your go-to stop for everyday essentials and more. We take pride in serving our community with a warm smile and honest prices, making every visit a pleasant one. Come on in — we are always happy to see you!</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>333 #01-06, Singapore 310910</span>
+        </div>
+        <div class="about-card-item">
+          <i class="fa-solid fa-clock"></i>
+          <span>Mon–Fri: 8:00 AM – 8:00 PM</span>
+        </div>
+        <div class="about-card-item">
+          <i class="fa-solid fa-clock"></i>
+          <span>Sat: 9:00 AM – 6:00 PM</span>
+        </div>
+        <div class="about-card-item">
+          <i class="fa-solid fa-xmark-circle"></i>
+          <span>Closed on Sundays</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Our Products &amp; Services</h2>
+    <div class="divider"></div>
+    <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-store"></i></div>
+          <div class="service-name">文具，3元</div>
+          <div class="service-price"></div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours-section" id="hours">
+  <div class="section-inner">
+    <span class="section-label">When to Visit</span>
+    <h2 class="section-title">Opening Hours</h2>
+    <div class="divider"></div>
+    <table class="hours-table">
+      <tbody>
+          <tr>
+            <td class="day-col"><span class="open-dot"></span>Monday</td>
+            <td class="time-col">8:00 AM – 8:00 PM</td>
+          </tr>
+          <tr>
+            <td class="day-col"><span class="open-dot"></span>Tuesday</td>
+            <td class="time-col">8:00 AM – 8:00 PM</td>
+          </tr>
+          <tr>
+            <td class="day-col"><span class="open-dot"></span>Wednesday</td>
+            <td class="time-col">8:00 AM – 8:00 PM</td>
+          </tr>
+          <tr>
+            <td class="day-col"><span class="open-dot"></span>Thursday</td>
+            <td class="time-col">8:00 AM – 8:00 PM</td>
+          </tr>
+          <tr>
+            <td class="day-col"><span class="open-dot"></span>Friday</td>
+            <td class="time-col">8:00 AM – 8:00 PM</td>
+          </tr>
+          <tr>
+            <td class="day-col"><span class="open-dot"></span>Saturday</td>
+            <td class="time-col">9:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td class="day-col" style="color:#aaa;">Sunday</td>
+            <td class="time-col"><span class="closed-badge">Closed</span></td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="section-inner">
+    <span class="section-label">Find Us</span>
+    <h2 class="section-title">Our Location</h2>
+    <div class="divider"></div>
+    <div class="address-card">
+      <i class="fa-solid fa-location-dot"></i>
+      <div class="addr-text">
+        <strong>lili</strong>
+        <span>333, #01-06, Singapore 310910</span>
+      </div>
+    </div>
+    <div class="map-container">
+      <iframe
+        src="https://maps.google.com/maps?q=333+%230106+Singapore+310910&output=embed"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="lili location map">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <span class="section-label">Say Hello</span>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="divider"></div>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <i class="fa-solid fa-location-dot"></i>
+        <h3>Visit Us</h3>
+        <p>333, #01-06<br>Singapore 310910</p>
+      </div>
+      <div class="contact-card">
+        <i class="fa-solid fa-clock"></i>
+        <h3>Opening Hours</h3>
+        <p>Mon–Fri: 8am–8pm<br>Sat: 9am–6pm<br>Sun: Closed</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">lili</span>
+  <p>333, #01-06, Singapore 310910</p>
+  <br>
+  <p>© 2026 lili. All rights reserved. Proudly listed on <strong>ShopFront SG</strong>.</p>
+</footer>
+
+</body>
+</html>
